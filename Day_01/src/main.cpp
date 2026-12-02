@@ -3,7 +3,6 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
-#include <unordered_map>
 #include <chrono>
 
 #ifndef SOURCE_DIR
@@ -12,7 +11,7 @@
 #define BASE_PATH std::filesystem::path{SOURCE_DIR}
 
 static int part_a();
-static void part_b();
+static int part_b();
 
 static void LoadResources();
 
@@ -63,15 +62,27 @@ int main()
     }
 
 
-    //part_b();
+    {
+        std::cout << "Part B:" << std::endl;
+
+        using clock = std::chrono::steady_clock;
+        const auto start = clock::now();
+
+        result = part_b();
+
+        const auto end = clock::now();
+        const auto elapsed_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
+
+        std::cout << result;
+        std::cout << " (time: " << elapsed_ns << "ns, " << elapsed_ns / 1e6 << "ms)" << std::endl;
+    }
 
     return 0;
 }
 
 int part_a()
 {
-    std::unordered_map<int, size_t> map;
-    map.reserve(input.size());
+    std::vector<int> count_vector(1000, 0);
 
     std::array<Entry, 3> topThree{{
             {.id = -1, .count = 0},
@@ -79,26 +90,27 @@ int part_a()
             {.id = -1, .count = 0}
         }};
 
-    for (const auto& val: input)
+    for (const auto& id: input)
     {
-        map[val] += 1;
+        count_vector[id] += 1;
     }
 
     const Entry& first = topThree[0];
     const Entry& second = topThree[1];
     const Entry& third = topThree[2];
-    for (const auto& [key, val]: map)
+    for (size_t id = 0; id < count_vector.size(); ++id)
     {
+        const int count = count_vector[id];
         size_t index = topThree.size();
-        if (val > third.count)
+        if (count > third.count)
             index--;
         else
             continue;
 
-        if (val > second.count)
+        if (count > second.count)
             index--;
 
-        if (val > first.count)
+        if (count > first.count)
             index--;
 
         if (index == 0)
@@ -110,12 +122,63 @@ int part_a()
             std::swap(topThree[1], topThree[2]);
         }
 
-        topThree[index] = {.id = key, .count = val};
+        topThree[index] = {.id = static_cast<int>(id), .count = static_cast<size_t>(count)};
     }
 
     return first.id * second.id * third.id;
 }
 
+int part_b()
+{
+    std::vector<int> count_vector(1000, 0);
+
+    std::array<Entry, 3> topThree{{
+        {.id = -1, .count = std::numeric_limits<int>::max()},
+        {.id = -1, .count = std::numeric_limits<int>::max()},
+        {.id = -1, .count = std::numeric_limits<int>::max()}
+    }};
+
+    for (const auto& id: input)
+    {
+        count_vector[id] += 1;
+    }
+
+    const Entry& first = topThree[0];
+    const Entry& second = topThree[1];
+    const Entry& third = topThree[2];
+    for (size_t id = 0; id < count_vector.size(); ++id)
+    {
+        const int count = count_vector[id];
+
+        if (count == 0)
+            continue;
+
+        size_t index = topThree.size();
+        if (count < third.count)
+            index--;
+        else
+            continue;
+
+        if (count < second.count)
+            index--;
+
+        if (count < first.count)
+            index--;
+
+        if (index == 0)
+        {
+            std::swap(topThree[1], topThree[2]);
+            std::swap(topThree[0], topThree[1]);
+        } else if (index == 1)
+        {
+            std::swap(topThree[1], topThree[2]);
+        }
+
+        topThree[index] = {.id = static_cast<int>(id), .count = static_cast<size_t>(count)};
+    }
+
+    return first.id * second.id * third.id;
+}
 
 void LoadResources()
 {
