@@ -53,3 +53,4 @@ else()
 endif()
 
 add_subdirectory(Day_01)
+add_subdirectory(day_02)
