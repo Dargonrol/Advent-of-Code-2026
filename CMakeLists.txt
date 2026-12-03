@@ -52,5 +52,15 @@ else()
     message(STATUS "IPO / LTO not supported: ${error}")
 endif()
 
-add_subdirectory(Day_01)
-add_subdirectory(day_02)
+# include custom lib
+add_subdirectory(lib/benchmark)
+
+# include all CMakeLists.txt in solutions
+file(GLOB SUB_CMAKE_LISTS CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/solutions/*/CMakeLists.txt"
+)
+
+foreach(cmake_file IN LISTS SUB_CMAKE_LISTS)
+    get_filename_component(sub_dir "${cmake_file}" DIRECTORY)
+    add_subdirectory("${sub_dir}")
+endforeach()
