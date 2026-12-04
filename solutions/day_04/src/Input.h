@@ -8,18 +8,11 @@
 #endif
 #define BASE_PATH std::filesystem::path{SOURCE_DIR}
 
-static void GetProcessedInput()
+static std::vector<std::string> GetProcessedInput()
 {
     const std::filesystem::path path = BASE_PATH / "res/input";
 
     const FileReader::FileData fileData = FileReader::ReadFile(path);
 
-    for (const auto& line: fileData.content)
-    {
-        for (const auto& character: line)
-        {
-
-        }
-    }
-    return;
+    return fileData.content;
 }
