@@ -6,6 +6,8 @@
 #include <chrono>
 #include <benchmark/Benchmark.h>
 
+#include "Input.h"
+
 #ifndef SOURCE_DIR
     #define SOURCE_DIR ""
 #endif
@@ -14,10 +16,7 @@
 static int part_a();
 static int part_b();
 
-static void LoadResources();
-
 static std::vector<int> input;
-
 
 struct Entry
 {
@@ -43,7 +42,7 @@ int main()
 {
     std::cout << "Advent of Code 2026 | Day 01" << std::endl;
 
-    LoadResources();
+    input = GetProcessedResource();
 
     {
         auto [stats, result] = Benchmark::BenchmarkFunction(10000, part_a);
@@ -160,31 +159,4 @@ int part_b()
     }
 
     return first.id * second.id * third.id;
-}
-
-void LoadResources()
-{
-    namespace fs = std::filesystem;
-
-    const fs::path path{BASE_PATH / "res/input"};
-
-    std::ifstream file(path, std::ios::binary);
-
-    if (!file)
-    {
-        std::cerr << "Failed to open file: " << path.c_str() << std::endl;;
-        return;
-    }
-
-    int num = 0;
-
-    while (file >> num)
-    {
-        input.push_back(num);
-    }
-
-    if (file.bad())
-    {
-        std::cerr << "Error while reading file" << path << std::endl;
-    }
 }

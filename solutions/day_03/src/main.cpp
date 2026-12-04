@@ -1,5 +1,5 @@
 #include <benchmark/Benchmark.h>
-#include "FileLoader.h"
+#include "Input.h"
 
 static InputData inputData;
 
@@ -10,7 +10,7 @@ int main()
 {
     std::cout << "Advent of Code 2026 | Day 03" << std::endl;
 
-    inputData = FileLoader::GetResource();
+    inputData = GetProcessedResource();
 
     {
         auto [stats, result] = Benchmark::BenchmarkFunction(10000, partA);

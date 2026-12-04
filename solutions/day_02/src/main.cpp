@@ -6,25 +6,19 @@
 #include <vector>
 #include <fstream>
 
+#include "Input.h"
 #include "../../../lib/benchmark/include/benchmark/Benchmark.h"
-
-#ifndef SOURCE_DIR
-    #define SOURCE_DIR ""
-#endif
-#define BASE_PATH std::filesystem::path{SOURCE_DIR}
 
 static std::vector<char> input;
 
 static unsigned int partA();
 static unsigned int partB();
 
-static void loadResources();
-
 int main()
 {
     std::cout << "Advent of Code 2026 | Day 02" << std::endl;
 
-    loadResources();
+    input = GetProcessedResource();
 
     {
         auto [stats, result] = Benchmark::BenchmarkFunction(10000, partA);
@@ -139,36 +133,4 @@ unsigned int partB()
     }
 
     return result;
-}
-
-
-void loadResources()
-{
-    namespace fs = std::filesystem;
-
-    std::filesystem::path path(BASE_PATH / "res/input");
-
-    std::error_code ec;
-    const auto fileSize = fs::file_size(path, ec);
-    if (ec || fileSize == 0)
-    {
-        std::cerr << "Could not open file!" << std::endl;
-        return;
-    }
-
-    std::ifstream file(path, std::ios::binary);
-    if (!file)
-    {
-        std::cerr << "Could not open file!" << std::endl;
-        return;
-    }
-
-    input.resize(fileSize);
-    if (!file.read(input.data(), static_cast<std::streamsize>(fileSize)))
-        input.resize(static_cast<size_t>(file.gcount()));
-
-    while (!input.empty() && std::isspace(static_cast<unsigned char>(input.back())))
-    {
-        input.pop_back();
-    }
 }

@@ -54,6 +54,7 @@ endif()
 
 # include custom lib
 add_subdirectory(lib/benchmark)
+add_subdirectory(lib/filereader)
 
 # include all CMakeLists.txt in solutions
 file(GLOB SUB_CMAKE_LISTS CONFIGURE_DEPENDS
