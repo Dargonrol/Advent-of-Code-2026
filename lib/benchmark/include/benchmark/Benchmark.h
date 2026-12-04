@@ -49,6 +49,7 @@ namespace
     constexpr std::string_view Cyan  = "\033[36m";
     constexpr std::string_view Red   = "\033[31m";
     constexpr std::string_view Gray  = "\033[90m";
+    constexpr std::string_view White = "\033[37m";
 
     std::string FormatDuration(const std::uint64_t ns)
     {
@@ -119,6 +120,17 @@ namespace Benchmark
             return color ? code : std::string_view{};
         };
 
+#ifdef RELEASE_BUILD
+        const char* const build_type = "RELEASE";
+#elifdef DEBUG_BUILD
+        const char* const build_type = "DEBUG";
+#elifndef NDEBUG
+        const char* const build_type = "DEBUG";
+#else
+        const char* const build_type = "UNKNOWN";
+#endif
+
+
         std::cout
             << c(Bold) << std::left << std::setw(18) << label << c(Reset) << ' '
             << c(Gray) << "│ " << c(Reset) << ' '
@@ -127,7 +139,9 @@ namespace Benchmark
             << c(Cyan)  << "avg " << std::right << std::setw(5) << FormatDuration(stats.avg_ns) << c(Reset)
             << c(Gray) << "  │  " << c(Reset)
             << c(Red)   << "max " << std::right << std::setw(5) << FormatDuration(stats.max_ns) << c(Reset)
-            << c(Gray) << "  │" << c(Reset)
+            << c(Gray) << "  │ " << c(Reset)
+            << c(White) << "Build type: " << c(Bold) << build_type << c(Reset)
+            << c(Gray) << " │ " << c(Reset)
             << '\n';
     }
 

@@ -4,6 +4,7 @@
 #include <fstream>
 #include <iostream>
 #include <chrono>
+#include <benchmark/Benchmark.h>
 
 #ifndef SOURCE_DIR
     #define SOURCE_DIR ""
@@ -44,37 +45,18 @@ int main()
 
     LoadResources();
 
-    int result;
-
     {
-        std::cout << "Part A:" << std::endl;
-
-        using clock = std::chrono::steady_clock;
-        const auto start = clock::now();
-
-        result = part_a();
-
-        const auto end = clock::now();
-        const auto elapsed_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
-
-        std::cout << result;
-        std::cout << " (time: " << elapsed_ns << "ns, " << elapsed_ns / 1e6 << "ms)" << std::endl;
+        auto [stats, result] = Benchmark::BenchmarkFunction(10000, part_a);
+        Benchmark::PrintResult("Part A", stats);
+        if (result)
+            std::cout << "Part A results: " << *result << std::endl;
     }
 
-
     {
-        std::cout << "Part B:" << std::endl;
-
-        using clock = std::chrono::steady_clock;
-        const auto start = clock::now();
-
-        result = part_b();
-
-        const auto end = clock::now();
-        const auto elapsed_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
-
-        std::cout << result;
-        std::cout << " (time: " << elapsed_ns << "ns, " << elapsed_ns / 1e6 << "ms)" << std::endl;
+        auto [stats, result] = Benchmark::BenchmarkFunction(10000, part_b);
+        Benchmark::PrintResult("Part B", stats);
+        if (result)
+            std::cout << "Part B results: " << *result << std::endl;
     }
 
     return 0;
