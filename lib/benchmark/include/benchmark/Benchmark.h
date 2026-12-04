@@ -158,10 +158,11 @@ namespace Benchmark
 
         if (iterations > 3)
         {
-            const auto trim = static_cast<std::size_t>(std::floor(static_cast<double>(iterations) * 0.1));
+            const auto upperTrim = static_cast<std::size_t>(std::floor(static_cast<double>(iterations) * 0.2));
+            //const auto lowerTrim = 0;
 
-            accumulator.erase(accumulator.begin(), accumulator.begin() + static_cast<std::ptrdiff_t>(trim));
-            accumulator.erase(accumulator.end() - static_cast<std::ptrdiff_t>(trim), accumulator.end());
+            accumulator.erase(accumulator.begin(), accumulator.begin() + static_cast<std::ptrdiff_t>(upperTrim));
+            //accumulator.erase(accumulator.end() - static_cast<std::ptrdiff_t>(lowerTrim), accumulator.end());
         }
 
         const uint64_t sum = std::accumulate(accumulator.begin(), accumulator.end(), uint64_t{0});
