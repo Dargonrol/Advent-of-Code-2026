@@ -87,18 +87,19 @@ unsigned int partA(const std::vector<Barcode>& input)
         // rep: 2 -> new pos: 1, 2, 2 | old pos: 1, 4, 8
         // rep: 1 -> new pos: 1, 1, 1 | old pos: 1, 4, 8
         //
-        // Bei unterschiedlichen Buchstaben darf nicht der selbe index stehen.
+        // Bei unterschiedlichen Buchstaben darf nicht der selbe index stehen. THIS IS THE SOLUTION!!!!
         // Wie rechen ich neue indices aus?
         // old_index % rep_length = ?
         // when ? == 0 then new_index should be rep_length
         // else new_index = ?
         //
 
+        std::vector<int> newIndices;
+        newIndices.reserve(8);
+
         for (int patternSize = 1; patternSize <= barcode.code.size(); ++patternSize)
         {
-            std::vector<int> newIndices;
-            newIndices.reserve(barcode.indices.size());
-
+            newIndices.clear();
             const auto& oldIndices = barcode.indices;
 
             for (const int& oldIndex: oldIndices)
