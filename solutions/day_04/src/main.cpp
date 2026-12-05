@@ -6,10 +6,10 @@
 #include "benchmark/Benchmark.h"
 #include "Barcode.h"
 
-static std::vector<Barcode> input;
+static std::vector<Barcode> inputPartA;
+static std::vector<Barcode> inputPartB;
 
-static unsigned int partA();
-static unsigned int partB();
+static unsigned int partA(const std::vector<Barcode>& input);
 
 static int getNewIndex(int pattern_size, int old_index);
 
@@ -17,16 +17,17 @@ int main()
 {
     std::cout << "Advent of Code 2026 | Day 03" << std::endl;
 
-    input = GetProcessedInput();
+    inputPartA = GetProcessedInputPartA();
+    inputPartB = GetProcessedInputPartB();
 
     {
-        auto [stats, result] = Benchmark::BenchmarkFunction(1, partA);
+        auto [stats, result] = Benchmark::BenchmarkFunction(1000, partA, inputPartA);
         Benchmark::PrintResult("Part A", stats);
         if (result) std::cout << "Result partA(): " << *result << std::endl;
     }
 
     {
-        auto [stats, result] = Benchmark::BenchmarkFunction(1, partB);
+        auto [stats, result] = Benchmark::BenchmarkFunction(5, partA, inputPartB);
         Benchmark::PrintResult("Part B", stats);
         if (result) std::cout << "Result partB(): " << *result << std::endl;
     }
@@ -41,7 +42,7 @@ int getNewIndex(const int pattern_size, const int old_index)
     return tmp == 0 ? pattern_size : tmp;
 }
 
-unsigned int partA()
+unsigned int partA(const std::vector<Barcode>& input)
 {
     unsigned int minimumInstruction = 0;
 
@@ -143,9 +144,4 @@ unsigned int partA()
     }
 
     return minimumInstruction;
-}
-
-unsigned int partB()
-{
-    return 0;
 }
