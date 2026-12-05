@@ -15,7 +15,7 @@ static int getNewIndex(int pattern_size, int old_index);
 
 int main()
 {
-    std::cout << "Advent of Code 2026 | Day 03" << std::endl;
+    std::cout << "Advent of Code 2026 | Day 04" << std::endl;
 
     inputPartA = GetProcessedInputPartA();
     inputPartB = GetProcessedInputPartB();
@@ -69,10 +69,10 @@ unsigned int partA(const std::vector<Barcode>& input)
 
         // roygbv
 
-        // o??v? ??y
+        // o??v???y
         //
         // oXXvXXXy
-        //
+        // 12341234
         //
         // oXyvX
         // OXyvXOXy
@@ -111,7 +111,7 @@ unsigned int partA(const std::vector<Barcode>& input)
             }
 
             // old indicies: 1 2 3 0 5 rgg?o
-            // new indicies: 1 2 3 0 5 (example) patternSize = 5
+            // new indicies: 1 1 1 1 1 (example) patternSize = 1
 
             //
 
